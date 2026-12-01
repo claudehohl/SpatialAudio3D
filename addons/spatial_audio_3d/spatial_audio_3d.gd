@@ -448,8 +448,6 @@ class Soundsource extends SpatialAudio3D:
 	func _exit_tree():
 		for r in reverbers:
 			r.queue_free()
-		for c in get_children():
-			remove_child(c)
 
 
 	func create_reverber(name_p, raycast_index: int) -> Reverber:
@@ -824,9 +822,6 @@ class Soundplayer extends SpatialAudio3D:
 			lowpass_tween.kill()
 
 		remove_audiobus(audiobus_name)
-
-		for c in get_children():
-			remove_child(c)
 
 
 	func do_play():
